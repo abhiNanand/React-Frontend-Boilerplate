@@ -1,18 +1,17 @@
-import {RouterProvider} from 'react-router';
-import appRoutes from './Routes/appRoutes';
-import {Provider} from 'react-redux';
-import {store} from './store/store';
+import { RouterProvider } from "react-router";
+import appRoutes from "./Routes/appRoutes";
+import { Provider } from "react-redux";
+import { store, persistor } from "./store/store";
+import { PersistGate } from "redux-persist/integration/react";
 
-
-export default function App(){
-  return(
+export default function App() {
+  return (
     <>
-    <Provider store={store}>
-<RouterProvider router={appRoutes}>
-
-</RouterProvider>
-    </Provider>
-
+      <Provider store={store}>
+        <PersistGate loading={null} persistor={persistor}>
+          <RouterProvider router={appRoutes}></RouterProvider>
+        </PersistGate>
+      </Provider>
     </>
   );
 }
